@@ -23,6 +23,7 @@ modules:
           packages:
             - zstd
             - libzstd
+
   - from-file: kernels/cachy-lto.yml
 
   - type: dnf
