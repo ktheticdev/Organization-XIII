@@ -36,6 +36,7 @@ modules:
         - fury-nushell.repo
         - https://parhelia512.github.io/throne.repo
     install:
+      install-weak-deps: false
       packages:
         - nushell
         - starship
@@ -90,6 +91,7 @@ modules:
 
   - type: dnf
     install:
+      install-weak-deps: false
       allow-erasing: true
       packages:
         - nvidia-driver
