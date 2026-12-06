@@ -49,6 +49,7 @@ modules:
         - libayatana-appindicator-gtk3
         - libicu76
         - trivalent
+        - trivalent-selinux
         - throne
         - waydroid
         - gamescope
