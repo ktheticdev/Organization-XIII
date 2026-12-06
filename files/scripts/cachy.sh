@@ -9,8 +9,7 @@ dnf -y install --setopt=install_weak_deps=False \
 dnf -y copr enable bieszczaders/kernel-cachyos-lto
 # Install CachyOS LTO kernel & akmods
 dnf -y install --setopt=install_weak_deps=False \
-    kernel-cachyos-lto \
-    akmods
+    kernel-cachyos-lto
 # Enable CachyOS addons repo
 dnf -y copr enable bieszczaders/kernel-cachyos-addons
 # Install SCX-stuff
