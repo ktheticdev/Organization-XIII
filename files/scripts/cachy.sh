@@ -7,7 +7,7 @@ dnf -y install --setopt=install_weak_deps=False \
     dnf-plugins-core
 # Enable CachyOS kernel repo
 dnf -y copr enable bieszczaders/kernel-cachyos-lto
-# Install CachyOS LTO kernel & akmods
+# Install CachyOS LTO kernel
 dnf -y install --setopt=install_weak_deps=False \
     kernel-cachyos-lto
 # Enable CachyOS addons repo
