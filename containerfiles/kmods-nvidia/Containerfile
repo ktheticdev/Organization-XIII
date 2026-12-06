@@ -10,5 +10,5 @@ RUN \
     --disablerepo="*" \
     --enablerepo="fedora-multimedia" \
     /tmp/rpms/kmods/kmod*nvidia*.rpm; \
-  dnf cleanup all
+  dnf clean all;
   echo "=== NVIDIA kmods install complete ==="
