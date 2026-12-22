@@ -2,29 +2,28 @@
 set -euo pipefail
 
 REPO="clash-verge-rev/clash-verge-rev"
-API_URL="https://api.github.com/repos/${REPO}/releases/latest"
 
-echo "Fetching latest release metadata..."
+echo "Resolving latest release tag..."
+TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/${REPO}/releases/latest")
+TAG=${TAG##*/}
+VERSION=${TAG#v}
 
-DOWNLOAD_URL=$(curl -sL "$API_URL" \
-  | grep -Eo '"browser_download_url":\s*"[^"]+\.x86_64\.rpm"' \
-  | sed -E 's/.*"([^"]+)".*/\1/' \
-  | head -n 1)
-
-if [[ -z "$DOWNLOAD_URL" ]]; then
-  echo "ERROR: Could not find x86_64 RPM in latest release."
+if [[ -z "$VERSION" || "$VERSION" == "latest" ]]; then
+  echo "ERROR: Could not resolve latest release tag."
   exit 1
 fi
+
+FILENAME="Clash.Verge-${VERSION}-1.x86_64.rpm"
+DOWNLOAD_URL="https://github.com/${REPO}/releases/download/${TAG}/${FILENAME}"
 
 echo "Found RPM:"
 echo "$DOWNLOAD_URL"
 
-FILENAME=$(basename "$DOWNLOAD_URL")
 RPM_PATH=$(mktemp --tmpdir clash-verge-XXXXXX.rpm)
 trap 'rm -f "$RPM_PATH"' EXIT
 
 echo "Downloading $FILENAME..."
-curl --fail --location --output "$RPM_PATH" "$DOWNLOAD_URL"
+curl --fail --location --retry 3 --output "$RPM_PATH" "$DOWNLOAD_URL"
 
 echo "Done."
 
