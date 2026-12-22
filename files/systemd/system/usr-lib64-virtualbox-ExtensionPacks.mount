@@ -1,7 +1,12 @@
 [Unit]
-Description=Bind mount VirtualBox ExtensionPacks from /opt to /usr
+Description=Bind mount VirtualBox ExtensionPacks from /var to /usr
 ConditionPathIsDirectory=/usr/lib64/virtualbox/ExtensionPacks
+DefaultDependencies=no
 RequiresMountsFor=/var
+Requires=systemd-tmpfiles-setup.service
+After=systemd-tmpfiles-setup.service
+Conflicts=umount.target
+Before=umount.target
 
 [Mount]
 What=/var/opt/virtualbox/ExtensionPacks
